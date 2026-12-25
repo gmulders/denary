@@ -1,0 +1,152 @@
+# The operations of IEEE 754-2019 clauses 5 and 9, in the order the standard lists them.
+# Columns, separated by tabs: clause, operation, the operations one row stands for, and why it does not apply.
+# The operation name is the one an @Ieee754 tag uses. A row that stands for a
+# family names its members in the third column. The fourth column is filled in
+# only when the operation does not apply to this library.
+5.3.1	roundToIntegralTiesToEven		
+5.3.1	roundToIntegralTiesToAway		
+5.3.1	roundToIntegralTowardZero		
+5.3.1	roundToIntegralTowardPositive		
+5.3.1	roundToIntegralTowardNegative		
+5.3.1	roundToIntegralExact		
+5.3.1	nextUp		
+5.3.1	nextDown		
+5.3.1	remainder		
+5.3.2	quantize		
+5.3.2	quantum		
+5.3.3	scaleB		
+5.3.3	logB		
+5.4.1	addition		
+5.4.1	subtraction		
+5.4.1	multiplication		
+5.4.1	division		
+5.4.1	squareRoot		
+5.4.1	fusedMultiplyAdd		
+5.4.1	convertFromInt		
+5.4.1	convertToInteger	convertToIntegerTiesToEven, convertToIntegerTowardZero, convertToIntegerTowardPositive, convertToIntegerTowardNegative, convertToIntegerTiesToAway	
+5.4.1	convertToIntegerExact	convertToIntegerExactTiesToEven, convertToIntegerExactTowardZero, convertToIntegerExactTowardPositive, convertToIntegerExactTowardNegative, convertToIntegerExactTiesToAway	
+5.4.2	convertFormat		
+5.4.2	convertFromDecimalCharacter		
+5.4.2	convertToDecimalCharacter		
+5.4.3	convertFromHexCharacter		binary formats only
+5.4.3	convertToHexCharacter		binary formats only
+5.5.1	copy		a value cannot change, so a copy is the value itself
+5.5.1	negate		
+5.5.1	abs		
+5.5.1	copySign		
+5.5.2	encodeDecimal		
+5.5.2	decodeDecimal		
+5.5.2	encodeBinary		
+5.5.2	decodeBinary		
+5.6.1	compareQuietEqual		
+5.6.1	compareQuietNotEqual		
+5.6.1	compareSignalingEqual		
+5.6.1	compareSignalingGreater		
+5.6.1	compareSignalingGreaterEqual		
+5.6.1	compareSignalingLess		
+5.6.1	compareSignalingLessEqual		
+5.6.1	compareSignalingNotEqual		
+5.6.1	compareSignalingNotGreater		
+5.6.1	compareSignalingLessUnordered		
+5.6.1	compareSignalingNotLess		
+5.6.1	compareSignalingGreaterUnordered		
+5.6.1	compareQuietGreater		
+5.6.1	compareQuietGreaterEqual		
+5.6.1	compareQuietLess		
+5.6.1	compareQuietLessEqual		
+5.6.1	compareQuietUnordered		
+5.6.1	compareQuietNotGreater		
+5.6.1	compareQuietLessUnordered		
+5.6.1	compareQuietNotLess		
+5.6.1	compareQuietGreaterUnordered		
+5.6.1	compareQuietOrdered		
+5.7.1	is754version1985		
+5.7.1	is754version2008		
+5.7.1	is754version2019		
+5.7.2	class		
+5.7.2	isSignMinus		
+5.7.2	isNormal		
+5.7.2	isFinite		
+5.7.2	isZero		
+5.7.2	isSubnormal		
+5.7.2	isInfinite		
+5.7.2	isNaN		
+5.7.2	isSignaling		
+5.7.2	isCanonical		
+5.7.2	radix		
+5.7.2	totalOrder		
+5.7.2	totalOrderMag		
+5.7.3	sameQuantum		
+5.7.4	lowerFlags		
+5.7.4	raiseFlags		
+5.7.4	testFlags		
+5.7.4	testSavedFlags		
+5.7.4	restoreFlags		
+5.7.4	saveAllFlags		
+9.2	exp		
+9.2	expm1		
+9.2	exp2		
+9.2	exp2m1		
+9.2	exp10		
+9.2	exp10m1		
+9.2	log		
+9.2	log2		
+9.2	log10		
+9.2	logp1		
+9.2	log2p1		
+9.2	log10p1		
+9.2	hypot		
+9.2	rSqrt		
+9.2	compound		
+9.2	rootn		
+9.2	pown		
+9.2	pow		
+9.2	powr		
+9.2	sin		
+9.2	cos		
+9.2	tan		
+9.2	sinPi		
+9.2	cosPi		
+9.2	tanPi		
+9.2	asin		
+9.2	acos		
+9.2	atan		
+9.2	atan2		
+9.2	asinPi		
+9.2	acosPi		
+9.2	atanPi		
+9.2	atan2Pi		
+9.2	sinh		
+9.2	cosh		
+9.2	tanh		
+9.2	asinh		
+9.2	acosh		
+9.2	atanh		
+9.3.1	getBinaryRoundingDirection		binary formats only
+9.3.1	setBinaryRoundingDirection		binary formats only
+9.3.1	getDecimalRoundingDirection		
+9.3.1	setDecimalRoundingDirection		
+9.3.2	saveModes		a context cannot change, so keeping it saves the modes and passing it on restores them
+9.3.2	restoreModes		a context cannot change, so keeping it saves the modes and passing it on restores them
+9.3.2	defaultModes		
+9.4	sum		
+9.4	dot		
+9.4	sumSquare		
+9.4	sumAbs		
+9.4	scaledProd		
+9.4	scaledProdSum		
+9.4	scaledProdDiff		
+9.5	augmentedAddition		binary formats only
+9.5	augmentedSubtraction		binary formats only
+9.5	augmentedMultiplication		binary formats only
+9.6	minimum		
+9.6	minimumNumber		
+9.6	maximum		
+9.6	maximumNumber		
+9.6	minimumMagnitude		
+9.6	minimumMagnitudeNumber		
+9.6	maximumMagnitude		
+9.6	maximumMagnitudeNumber		
+9.7	getPayload		
+9.7	setPayload		
+9.7	setPayloadSignaling		

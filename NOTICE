@@ -1,0 +1,25 @@
+denary
+Copyright 2024-2026 Geert Mulders
+
+This product is licensed under the Apache License, Version 2.0. See LICENSE.
+
+That license covers the library, the tools and the test corpora this project
+generates itself. The test data listed below comes from other projects. It
+keeps its owners' copyright and terms, and the license of this project does
+not cover it. None of it is part of the published library.
+
+Cowlishaw General Decimal Arithmetic testcases
+  lib/src/commonTest/resources/corpora/cowlishaw-dectest/
+  Copyright (c) Mike Cowlishaw, 1981, 2010.
+  Parts copyright (c) IBM Corporation, 1981, 2008.
+  ICU License, in ICU-license.txt in that directory.
+
+Intel Decimal Floating-Point Math Library test vectors
+  lib/src/commonTest/resources/corpora/intel-dfp/
+  Copyright (c) 2007-2025, Intel Corp.
+  BSD 3-Clause license, in eula.txt in that directory.
+
+IBM FPgen test vectors
+  Copyright IBM Corporation, 2005, 2007.
+  No license was published for these files, so they are not in this
+  repository. tools/fetch_fpgen.sh downloads them for local testing.

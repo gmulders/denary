@@ -1,0 +1,33 @@
+.gradle
+build/
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+out/
+
+### Kotlin ###
+.kotlin
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Python bytecode and the uv environment ###
+__pycache__/
+*.pyc
+.venv/
+
+### Development notes ###
+tmp/
+
+### Generated output and per-machine caches ###
+tools/corpus/wolfram/.wolfram_cache.db
+*.hprof
+
+### IBM FPgen test vectors (no licence to redistribute; fetch with tools/fetch_fpgen.sh) ###
+lib/src/commonTest/resources/corpora/ibm-fpgen/*.fptest
+lib/src/commonTest/resources/corpora/ibm-fpgen/syntax.txt
+lib/src/commonTest/resources/corpora/ibm-fpgen/*.pdf

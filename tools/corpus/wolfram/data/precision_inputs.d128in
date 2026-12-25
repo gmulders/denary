@@ -1,0 +1,499 @@
+# Inputs that the old project used for its precision tables. The tables are
+# gone, but the inputs stay in the corpus, and their order fixes the case
+# ids, so new inputs go in special_cases.d128in instead.
+#
+# An [operation] line starts a section. Below it, each line holds the
+# operands of one case: one value, or two separated by a tab. A # starts a
+# comment, which the reader skips.
+
+[exp]
+1E-34  # tiny
+-1E-34  # tiny neg
+1E-20  # small
+-1E-20  # small neg
+0.001
+-0.001
+0.1
+-0.1
+0.5
+-0.5
+1
+-1
+2.302585092994045684017991454684364  # ln(10)
+10  # large
+-10  # large neg
+100  # v.large
+-100  # v.large neg
+0.6931471805599453094172321214581766  # ln(2)
+
+[expm1]
+1E-33  # TMD boundary
+-1E-33  # TMD boundary neg
+3E-33  # odd coeff
+-3E-33  # odd coeff neg
+5E-33  # odd coeff
+-5E-33  # odd coeff neg
+7E-33  # odd coeff
+9E-33  # odd coeff
+1E-34  # below TMD
+5E-34  # below TMD
+1.234567890123456789012345678901234E-20  # 34-digit tiny
+1E-20  # small
+-1E-20  # small neg
+1E-10
+-1E-10
+0.001
+-0.001
+0.01
+-0.01
+0.1
+-0.1
+0.5
+-0.5
+0.6931471805599453094172321214581766  # ln(2)
+
+[ln]
+0.001
+0.01
+0.1
+0.5
+0.9999999999999999999999999999999999  # 1-ulp
+1.000000000000000000000000000000001  # 1+ulp
+1.001  # near 1
+2
+10
+100
+1E+34  # large
+1E+100  # v.large
+2.718281828459045235360287471352662  # e
+
+[logp1]
+1E-33  # TMD boundary
+-1E-33  # TMD boundary neg
+3E-33  # odd coeff
+-3E-33  # odd coeff neg
+5E-33  # odd coeff
+-5E-33  # odd coeff neg
+7E-33  # odd coeff
+9E-33  # odd coeff
+1E-34  # below TMD
+5E-34  # below TMD
+1.234567890123456789012345678901234E-20  # 34-digit tiny
+1E-20  # small
+-1E-20  # small neg
+1E-10
+-1E-10
+0.001
+-0.001
+0.01
+-0.01
+0.1
+-0.1
+0.5
+-0.5
+1.718281828459045235360287471352662  # e-1
+
+[log10]
+0.001  # exact
+0.01  # exact
+0.1  # exact
+0.5
+1  # exact
+2
+10  # exact
+100  # exact
+1E+34  # exact
+1E+100  # exact
+9.999999999999999999999999999999999  # near 10
+
+[log2]
+0.5  # exact
+1  # exact
+2  # exact
+4  # exact
+10
+1024  # exact
+3
+7  # prime
+
+[exp10]
+0  # exact
+1  # exact
+-1  # exact
+0.5
+-0.5
+0.3010299957316877293527446341505872  # log10(2)
+34  # exact
+-34  # exact
+0.1
+-0.1
+
+[exp2]
+0  # exact
+1  # exact
+-1  # exact
+0.5
+-0.5
+10  # exact
+-10  # exact
+53  # exact
+3.321928094887362347870319429489390  # log2(10)
+
+[sin]
+1E-33  # TMD boundary
+-1E-33  # TMD boundary neg
+3E-33  # odd coeff
+-3E-33  # odd coeff neg
+5E-33  # odd coeff
+-5E-33  # odd coeff neg
+7E-33  # odd coeff
+9E-33  # odd coeff
+1E-34  # below TMD
+5E-34  # below TMD
+1.234567890123456789012345678901234E-20  # 34-digit tiny
+0.001
+0.01
+0.1
+0.5
+1
+1.570796326794896619231321691639751  # ~=π/2
+3.141592653589793238462643383279503  # ~=π
+6.283185307179586476925286766559006  # ~=2π
+
+[cos]
+1E-33  # tiny
+1E-20  # small
+1E-10
+0.001
+0.01
+0.1
+0.5
+1
+1.570796326794896619231321691639751  # ~=π/2
+3.141592653589793238462643383279503  # ~=π
+
+[tan]
+1E-33  # TMD boundary
+-1E-33  # TMD boundary neg
+3E-33  # odd coeff
+-3E-33  # odd coeff neg
+5E-33  # odd coeff
+-5E-33  # odd coeff neg
+7E-33  # odd coeff
+9E-33  # odd coeff
+1E-34  # below TMD
+5E-34  # below TMD
+1.234567890123456789012345678901234E-20  # 34-digit tiny
+0.001
+0.01
+0.1
+0.5
+1
+0.7853981633974483096156608458198757  # ~=π/4
+
+[asin]
+1E-33  # tiny
+-1E-33  # tiny neg
+5E-33  # TMD
+-5E-33  # TMD
+1E-20  # small
+0.001
+-0.001
+0.01
+-0.01
+0.1
+-0.1
+0.5
+-0.5
+0.9  # near boundary
+0.9999999999999999999999999999999999  # near 1
+
+[acos]
+0
+0.001
+0.01
+0.1
+0.5
+0.9
+0.9999999999999999999999999999999999  # near 1
+1  # exact
+
+[atan]
+1E-33  # TMD boundary
+-1E-33  # TMD boundary neg
+3E-33  # odd coeff
+-3E-33  # odd coeff neg
+5E-33  # odd coeff
+-5E-33  # odd coeff neg
+7E-33  # odd coeff
+9E-33  # odd coeff
+1E-34  # below TMD
+5E-34  # below TMD
+1.234567890123456789012345678901234E-20  # 34-digit tiny
+1.234567890123456789012345678901234E-17  # 34-digit at tiny-x boundary
+0.001
+0.01
+0.1
+0.5
+1
+10  # large
+100  # v.large
+1E+33  # huge
+
+[sinh]
+1E-33  # TMD boundary
+-1E-33  # TMD boundary neg
+3E-33  # odd coeff
+-3E-33  # odd coeff neg
+5E-33  # odd coeff
+-5E-33  # odd coeff neg
+7E-33  # odd coeff
+9E-33  # odd coeff
+1E-34  # below TMD
+5E-34  # below TMD
+1.234567890123456789012345678901234E-20  # 34-digit tiny
+0.001
+0.01
+0.1
+0.5
+1
+10  # large
+
+[cosh]
+1E-33  # tiny
+1E-20  # small
+0.001
+0.01
+0.1
+0.5
+1
+10  # large
+
+[tanh]
+1E-33  # TMD boundary
+-1E-33  # TMD boundary neg
+3E-33  # odd coeff
+-3E-33  # odd coeff neg
+5E-33  # odd coeff
+-5E-33  # odd coeff neg
+7E-33  # odd coeff
+9E-33  # odd coeff
+1E-34  # below TMD
+5E-34  # below TMD
+1.234567890123456789012345678901234E-20  # 34-digit tiny
+0.001
+0.01
+0.1
+0.5
+1
+10  # saturated
+
+[asinh]
+1E-33  # TMD boundary
+-1E-33  # TMD boundary neg
+3E-33  # odd coeff
+-3E-33  # odd coeff neg
+5E-33  # odd coeff
+-5E-33  # odd coeff neg
+7E-33  # odd coeff
+9E-33  # odd coeff
+1E-34  # below TMD
+5E-34  # below TMD
+1.234567890123456789012345678901234E-20  # 34-digit tiny
+0.001
+0.01
+0.1
+0.5
+1
+10  # large
+
+[acosh]
+1  # exact 0
+1.000000000000000000000000000000001  # 1+ulp
+1.001  # near 1
+2
+10
+100  # large
+1E+33  # huge
+
+[atanh]
+1E-33  # TMD boundary
+-1E-33  # TMD boundary neg
+3E-33  # odd coeff
+-3E-33  # odd coeff neg
+5E-33  # odd coeff
+-5E-33  # odd coeff neg
+7E-33  # odd coeff
+9E-33  # odd coeff
+1E-34  # below TMD
+5E-34  # below TMD
+1.234567890123456789012345678901234E-20  # 34-digit tiny
+0.001
+0.01
+0.1
+0.5
+0.9  # near boundary
+-0.9  # near boundary
+0.9999999999999999999999999999999999  # near 1
+
+[sqrt]
+0.01  # exact
+0.25  # exact
+0.5
+1  # exact
+2
+3
+4  # exact
+10
+100  # exact
+2.000000000000000000000000000000000  # 34-digit 2
+9.999999999999999999999999999999999E+6144  # near max
+
+[cbrt]
+0.001  # exact
+0.008  # exact
+0.125  # exact
+1  # exact
+2
+3
+8  # exact
+27  # exact
+64  # exact
+1000  # exact
+1000000  # exact
+7  # prime
+1.234567890123456789012345678901234  # 34-digit
+
+[sinPi]
+0  # exact 0
+0.5  # exact 1
+1  # exact 0
+-0.5  # exact -1
+-1  # exact 0
+0.25  # sin(π/4)=1/sqrt(2)
+-0.25
+0.1666666666666666666666666666666667  # ~=1/6
+1E-33  # tiny
+-1E-33  # tiny neg
+1E-20  # small
+0.001
+0.01
+0.9999999999999999999999999999999999  # near 1
+1.000000000000000000000000000000001  # just past 1
+2.5  # sin(2.5π)=1
+100.5  # sin(100.5π)=1
+
+[cosPi]
+0  # exact 1
+0.5  # exact 0
+1  # exact -1
+-0.5  # exact 0
+-1  # exact -1
+0.25  # cos(π/4)=1/sqrt(2)
+0.3333333333333333333333333333333333  # ~=1/3
+1E-33  # tiny ~=1
+1E-20  # small ~=1
+0.001
+0.01
+0.4999999999999999999999999999999999  # near 0.5
+100  # exact 1
+
+[tanPi]
+0  # exact 0
+0.25  # exact 1
+-0.25  # exact -1
+0.125  # tan(π/8)
+1E-33  # tiny
+-1E-33  # tiny neg
+1E-20  # small
+0.001
+0.01
+0.1
+-0.1
+0.2499999999999999999999999999999999  # near 0.25
+
+[asinPi]
+0  # exact 0
+0.5  # asin(0.5)/π
+-0.5
+1  # exact 0.5
+-1  # exact -0.5
+0.001
+0.1
+0.9999999999999999999999999999999999  # near 1
+1.234567890123456789012345678901234E-17  # 34-digit at WORKING_SCALE boundary
+
+[acosPi]
+0  # exact 0.5
+1  # exact 0
+-1  # exact 1
+0.5  # acos(0.5)/π
+-0.5
+0.001
+0.1
+0.9999999999999999999999999999999999  # near 1
+
+[atanPi]
+0  # exact 0
+1  # exact 0.25
+-1  # exact -0.25
+0.001
+0.1
+0.5
+10  # large
+1E+33  # huge
+1E-33  # tiny
+1.234567890123456789012345678901234E-17  # 34-digit at WORKING_SCALE boundary
+
+[rootn]
+2	3  # cbrt(2)
+27	3  # exact 3
+1000	3  # exact 10
+2	5  # 5th root
+1E-30	3  # exact 1E-10
+7	7  # 7th root of 7
+1.234567890123456789012345678901234	3  # 34-digit cbrt
+
+[compound]
+0.1	12  # (1.1)^12
+0.01	100  # (1.01)^100
+0.001	1000  # (1.001)^1000
+-0.5	2  # (0.5)^2 = exact 0.25
+1	10  # exact 1024
+0	100  # exact 1
+1E-33	1  # ~=1+1E-33
+
+[atan2Pi]
+1	1  # 0.25
+1	0  # 0.5
+0	1  # 0
+-1	1  # -0.25
+1	-1  # 0.75
+
+[atan2]
+1	1  # π/4
+1	0  # π/2
+0	1  # 0
+-1	1
+1	-1  # 3π/4
+0.5	0.8660254037844386467637231707529362  # π/6
+1E-33	1  # tiny y/x
+1	1E-33  # near π/2
+
+[hypot]
+3	4  # exact 5
+1	1  # sqrt(2)
+1E-33	1E-33  # tiny
+1E+6000	1E+6000  # large
+0.6	0.8  # exact 1
+1.234567890123456789012345678901234	9.876543210987654321098765432109877  # 34-digit
+
+[pow]
+2	10  # exact 1024
+10	3  # exact 1000
+2	0.5  # sqrt(2)
+10	0.1  # 10^0.1
+2.718281828459045235360287471352662	3.141592653589793238462643383279503  # e^π
+0.1	0.1  # small^small
+2	-1  # exact 0.5
+

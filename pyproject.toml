@@ -1,0 +1,8 @@
+[project]
+name = "denary-tools"
+version = "0"
+requires-python = ">=3.11"
+dependencies = ["mpmath"]
+
+[tool.uv]
+package = false
