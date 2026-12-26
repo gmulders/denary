@@ -1,14 +1,19 @@
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.KotlinMultiplatform
+import com.vanniktech.maven.publish.SourcesJar
+
 plugins {
     kotlin("multiplatform")
-    id("maven-publish")
     id("com.google.devtools.ksp")
     id("org.jetbrains.kotlinx.kover")
+    id("org.jetbrains.dokka")
+    id("com.vanniktech.maven.publish")
 }
 
 group = rootProject.group
 version = rootProject.version
 
-// Published as denary, not as lib.
+// The module is called denary, not lib.
 base {
     archivesName.set("denary")
 }
@@ -122,17 +127,42 @@ kover {
     }
 }
 
-publishing {
-    publications.withType<MavenPublication>().configureEach {
-        // lib-jvm becomes denary-jvm
-        artifactId = "denary" + artifactId.removePrefix(project.name)
-        pom {
-            licenses {
-                license {
-                    name.set("Apache-2.0")
-                    url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
-                }
+dokka {
+    moduleName.set("denary")
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+    signAllPublications()
+    configure(
+        KotlinMultiplatform(
+            javadocJar = JavadocJar.Dokka("dokkaGeneratePublicationHtml"),
+            sourcesJar = SourcesJar.Sources(),
+        )
+    )
+    coordinates(group.toString(), "denary", version.toString())
+    pom {
+        name = "denary"
+        description = "IEEE 754 decimal128 for Kotlin Multiplatform"
+        inceptionYear = "2024"
+        url = "https://github.com/gmulders/denary"
+        licenses {
+            license {
+                name = "Apache-2.0"
+                url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
             }
+        }
+        developers {
+            developer {
+                id = "gmulders"
+                name = "Geert Mulders"
+                url = "https://github.com/gmulders"
+            }
+        }
+        scm {
+            url = "https://github.com/gmulders/denary"
+            connection = "scm:git:https://github.com/gmulders/denary.git"
+            developerConnection = "scm:git:ssh://git@github.com/gmulders/denary.git"
         }
     }
 }

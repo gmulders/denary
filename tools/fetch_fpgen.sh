@@ -13,9 +13,17 @@ MIRROR="https://raw.githubusercontent.com/sergev/ieee754-test-suite/12e883a0c7b8
 TARGET="$(cd "$(dirname "$0")/.." && pwd)/lib/src/commonTest/resources/corpora/ibm-fpgen"
 
 mkdir -p "$TARGET"
+
+# Git Bash on Windows has no shasum, only sha256sum.
+if command -v shasum >/dev/null 2>&1; then
+    sha256() { shasum -a 256 "$1" | cut -d' ' -f1; }
+else
+    sha256() { sha256sum "$1" | cut -d' ' -f1; }
+fi
+
 while read -r sum name; do
     curl -fsSL -o "$TARGET/$name.part" "$MIRROR/$name"
-    actual=$(shasum -a 256 "$TARGET/$name.part" | cut -d' ' -f1)
+    actual=$(sha256 "$TARGET/$name.part")
     if [ "$actual" != "$sum" ]; then
         rm -f "$TARGET/$name.part"
         echo "checksum mismatch for $name" >&2
