@@ -1,0 +1,137 @@
+name: Test
+
+on:
+  pull_request:
+    paths-ignore:
+      - '**.md'
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+# The group depends on the pull request number, this way we can cancel.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.task }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - task: jvmTest
+            os: ubuntu-latest
+          - task: linuxX64Test
+            os: ubuntu-latest
+          - task: jsNodeTest
+            os: ubuntu-latest
+          - task: wasmJsNodeTest
+            os: ubuntu-latest
+          - task: macosArm64Test
+            os: macos-latest
+          - task: macosX64Test
+            os: macos-26-intel
+          - task: iosSimulatorArm64Test
+            os: macos-latest
+          - task: iosX64Test
+            os: macos-26-intel
+          - task: mingwX64Test
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Keep the line endings of the repository
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Fetch the IBM FPgen corpus
+        run: sh tools/fetch_fpgen.sh
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Run the tests
+        run: ./gradlew ${{ matrix.task }}
+
+  # The Kotlin/Native compiler doesn't run on Linux on ARM (KT-36871), so we
+  # build the tests here and run them in the next job.
+  build-linux-arm64:
+    name: Build the tests for linuxArm64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Build the test program
+        run: ./gradlew :lib:linkDebugTestLinuxArm64
+
+      - name: Keep the test program
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-arm64-tests
+          path: lib/build/bin/linuxArm64/debugTest/test.kexe
+          retention-days: 1
+
+  test-linux-arm64:
+    name: Test (linuxArm64Test)
+    needs: build-linux-arm64
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Fetch the IBM FPgen corpus
+        run: sh tools/fetch_fpgen.sh
+
+      - name: Fetch the test program
+        uses: actions/download-artifact@v8
+        with:
+          name: linux-arm64-tests
+          path: lib/build
+
+      - name: Run the tests
+        working-directory: lib
+        run: |
+          chmod +x build/test.kexe
+          build/test.kexe
+
+  # The tests for iosArm64 need an iPhone or iPad, so we only compile and link them.
+  compile-ios:
+    name: Compile for iosArm64
+    runs-on: macos-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Compile and link the tests
+        run: ./gradlew :lib:linkDebugTestIosArm64

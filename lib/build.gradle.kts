@@ -1,6 +1,7 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
+import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest
 
 plugins {
     kotlin("multiplatform")
@@ -105,17 +106,31 @@ kotlin {
     }
 }
 
-// These run in a browser or on iOS, where the corpus tests can't read their files.
+// These run in a browser, where the corpus tests can't read their files.
 val filesystemlessTestTasks = setOf(
     "wasmJsBrowserTest",
-    "iosSimulatorArm64Test",
-    "iosX64Test",
-    "iosArm64Test",
 )
-tasks.withType<org.gradle.api.tasks.testing.AbstractTestTask>().configureEach {
+tasks.withType<AbstractTestTask>().configureEach {
     if (name in filesystemlessTestTasks) {
         enabled = false
     }
+}
+
+// We end the build when a test task that is turned off is called by name so
+// that it does not report as successful.
+val requestedTasks = gradle.startParameter.taskNames.map { it.substringAfterLast(':') }
+tasks.withType<AbstractTestTask>().configureEach {
+    if (!enabled && name in requestedTasks) {
+        val reason =
+            if (name in filesystemlessTestTasks) "its tests can't read the corpus files"
+            else "it can't run on this machine"
+        throw GradleException("$name runs no tests, because $reason.")
+    }
+}
+
+// Tell a simulator test where it can find the lib folder.
+tasks.withType<KotlinNativeSimulatorTest>().configureEach {
+    environment("SIMCTL_CHILD_DENARY_TEST_LIB_FOLDER", projectDir.absolutePath)
 }
 
 // Kover slows the tests down, so it is only on when you ask for a Kover task.

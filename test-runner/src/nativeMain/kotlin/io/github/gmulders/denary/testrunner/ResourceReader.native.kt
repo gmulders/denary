@@ -12,11 +12,16 @@ import platform.posix.fclose
 import platform.posix.fgets
 import platform.posix.fopen
 import platform.posix.fputs
+import platform.posix.getenv
 import platform.posix.opendir
 import platform.posix.readdir
 
+// Set this when the tests don't start inside the project.
+private val libFolder: String? = getenv("DENARY_TEST_LIB_FOLDER")?.toKString()
+
 private fun findResourceRoot(): String? {
-    val candidates = listOf(
+    val candidates = listOfNotNull(
+        libFolder?.let { "$it/src/commonTest/resources" },
         "lib/src/commonTest/resources",
         "../lib/src/commonTest/resources",
         "../../lib/src/commonTest/resources",
@@ -51,7 +56,7 @@ actual fun readCorpusResource(path: String): String? {
 }
 
 actual fun writeReportFile(path: String, content: String) {
-    val file = fopen(path, "w") ?: return
+    val file = fopen(libFolder?.let { "$it/$path" } ?: path, "w") ?: return
     try {
         fputs(content, file)
     } finally {
