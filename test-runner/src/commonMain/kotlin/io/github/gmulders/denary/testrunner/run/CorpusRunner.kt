@@ -9,6 +9,7 @@ import io.github.gmulders.denary.power.*
 import io.github.gmulders.denary.quantize.*
 import io.github.gmulders.denary.trig.*
 import io.github.gmulders.denary.string.*
+import io.github.gmulders.denary.testrunner.keepsSignalingFloats
 import io.github.gmulders.denary.testrunner.model.Answer
 import io.github.gmulders.denary.testrunner.model.Margin
 import io.github.gmulders.denary.testrunner.model.Operation
@@ -317,13 +318,11 @@ private class Operands(private val operands: List<TestOperand>) {
 
     fun text(i: Int): String = (operands[i] as TestOperand.Text).rawText
 
-    // Some platforms can't hold every bit pattern. On JS a Float is widened to
-    // a double the moment it is read, and that turns a signaling NaN into a
-    // quiet one. Such a case can't be run there, so we skip it.
     fun binary32(i: Int): Float {
         val operand = operands[i] as TestOperand.Binary32
         val f = Float.fromBits(operand.bits)
-        if (f.toRawBits() != operand.bits) {
+        val signaling = f.isNaN() && operand.bits and (1 shl 22) == 0
+        if (signaling && !keepsSignalingFloats) {
             throw CannotRunHere("This platform can't hold the Float ${operand.rawText}")
         }
         return f
