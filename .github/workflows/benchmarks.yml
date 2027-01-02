@@ -3,6 +3,8 @@ name: Benchmarks
 # This run takes long, so we only start it by hand.
 on:
   workflow_dispatch:
+  push:
+    branches: [build/benchmarks]
 
 permissions:
   contents: read
